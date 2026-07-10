@@ -1,10 +1,10 @@
 import path from "node:path";
 import HtmlWebpackPlugin from "html-webpack-plugin";
-import test from "node:test";
+
 
 
 export default {
-    mode: "production",
+    mode: "development",
     entry: "./src/index.js",
     target: "web",
     output: {
