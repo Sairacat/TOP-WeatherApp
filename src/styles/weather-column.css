@@ -1,0 +1,25 @@
+.weather-column {
+    width: 50vw;
+    margin: 30px auto;
+    border: 2px solid black;
+
+}
+
+.current-condition {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.location {
+    font-size: 40px;
+}
+
+.current-condition > .condition {
+    font-size: 20px;
+}
+
+.current-condition > .temp {
+    font-size: 80px;
+}
