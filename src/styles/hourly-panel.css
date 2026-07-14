@@ -5,6 +5,8 @@
     overflow: scroll;
     padding: 10px;
     gap: 50px;
+    border-bottom: 2px solid black;
+    border-top: 2px solid black;
 }
 
 .hourly-unit {

@@ -1,5 +1,4 @@
 const iconsWillBeUsed = [];
-const iconsObject = {};
 
 function iconFilter(iconName) {
     if(!iconsWillBeUsed.includes(iconName)) {
@@ -9,20 +8,22 @@ function iconFilter(iconName) {
 
 function loadIconsPath(arr) {
     const iconsWillBePromised = arr.map(async icon => {
-        const iconPath = await import (`./icons/${icon}.svg`);
-        iconsObject[icon] = undefined;
-        return iconPath;
+
+        const iconModule = await import (`./icons/${icon}.svg`);
+        return {name: icon, path: iconModule.default};
     })
-    console.log(iconsObject);
     return iconsWillBePromised;
 }
 
-function getIconsPath(arr) {
-    Object.keys(iconsObject).forEach((key, index) => {
-        iconsObject[key] = arr[index].default;
+function getIconMap(arr) {
+    const iconMap = {};
+    arr.forEach((obj) => {
+        iconMap[obj.name] = obj.path;
     })
+
+    return iconMap;
 }
 
 
 
-export {iconFilter, loadIconsPath, getIconsPath, iconsWillBeUsed, iconsObject};
+export {iconFilter, loadIconsPath, getIconMap, iconsWillBeUsed};
