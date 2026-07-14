@@ -1,4 +1,5 @@
 import {addDays, format} from 'date-fns'; 
+import { iconFilter, iconsWillBeUsed } from './iconHandler.js';
 
 
 async function getWeatherData(location) {
@@ -69,18 +70,12 @@ function getConditionsInAWeek(arr) {
             tempmax: Math.round(day.tempmax),
             tempmin: Math.round(day.tempmin),
         }
-        iconFilter(conditionsOfThisDay.icon);
+        iconFilter(day.icon);
         return conditionsOfThisDay;
     })
     return conditionsInAWeek;
 }
 
-const iconsWillBeUsed = [];
 
-function iconFilter(iconName) {
-    if(!iconsWillBeUsed.includes(iconName)) {
-        iconsWillBeUsed.push(iconName);
-    }
-}
 
 export {getWeatherData};

@@ -1,6 +1,16 @@
 import "./styles/css-reset.css";
-import "./styles/weather-column.css";
+import "./styles/current-condition.css";
+import "./styles/hourly-panel.css";
 import { getWeatherData } from "./dataHandler.js";
-import { renderCurrentCondtion } from "./displayController.js";
+import { loadIconsPath, getIconsPath, iconsWillBeUsed} from "./iconHandler.js";
+import { renderCurrentCondtion, renderHourlyPanel } from "./displayController.js";
 
-getWeatherData('wenzhou').then(result => renderCurrentCondtion(result));
+async function init() {
+    const formattedData = await getWeatherData('wenzhou');
+    const moduleArray = await Promise.all(loadIconsPath(iconsWillBeUsed));
+    getIconsPath(moduleArray);
+    renderCurrentCondtion(formattedData);
+    renderHourlyPanel(formattedData.hourlyConditionsIn24Hours);
+}
+
+init();
