@@ -8,6 +8,7 @@ function renderCurrentCondition(obj) {
     location.textContent = obj.location.slice(0,1).toUpperCase() + obj.location.slice(1);
     currentCondition.textContent = obj.currentConditions.conditions;
     currentTemp.textContent = obj.currentConditions.temp;
+    currentTemp.classList.add('unit-identifier');
 }
 
 function renderHourlyPanel(arr, obj) {
@@ -19,6 +20,7 @@ function renderHourlyPanel(arr, obj) {
         const timeLine = document.createElement('div');
         const icon = document.createElement('img');
         const temp = document.createElement('div');
+        temp.classList.add('unit-identifier');
 
         timeLine.textContent = hour === arr[0] ? 'Now' : handleDatetime(hour.datetime);
         icon.src = obj[hour.icon];
@@ -42,6 +44,8 @@ function renderDailyColumn(arr, obj) {
         temp.classList.add('temp')
         const tempmax = document.createElement('div');
         const tempmin = document.createElement('div');
+        tempmax.classList.add('unit-identifier');
+        tempmin.classList.add('unit-identifier');
 
         date.textContent = handleDate(day.datetime);
         icon.src = obj[day.icon];
@@ -53,6 +57,52 @@ function renderDailyColumn(arr, obj) {
         dailyColumn.append(dailyUnit);
     }
 
+
+}
+
+function renderOverallConditions(obj) {
+    const overallConditions = document.querySelector('.overall-conditions');
+
+    const description = document.querySelector('.description');
+    const descriptionValue = document.createElement('div');
+    descriptionValue.textContent = obj.todayOverallConditions.description;
+    description.append(descriptionValue);
+
+    const sun = document.querySelector('.sun');
+    const sunrise = document.querySelector('.sunrise');
+    const sunset = document.querySelector('.sunset');
+    const sunriseTime = document.createElement('div');
+    const sunsetTime = document.createElement('div');
+    sunriseTime.textContent = handleSunTime(obj.todayOverallConditions.sunrise);
+    sunsetTime.textContent = handleSunTime(obj.todayOverallConditions.sunset);
+    sunrise.append(sunriseTime);
+    sunset.append(sunsetTime);
+    sun.append(sunrise, sunset);
+
+    const precipAndPressure = document.querySelector('.precip-pressure');
+    const precip = document.querySelector('.precip');
+    const pressure = document.querySelector('.pressure');
+    const precipValue = document.createElement('div');
+    const pressureValue = document.createElement('div');
+    precipValue.textContent = obj.todayOverallConditions.precip + 'mm';
+    pressureValue.textContent = Math.round(obj.todayOverallConditions.pressure) + 'hPa';
+    precip.append(precipValue);
+    pressure.append(pressureValue);
+    precipAndPressure.append(precip, pressure);
+
+    const feelslikeAndUvindex = document.querySelector('.feelslike-uvindex');
+    const feelslike = document.querySelector('.feelslike');
+    const uvindex = document.querySelector('.uvindex');
+    const feelslikeTemp = document.createElement('div');
+    const uvindexValue = document.createElement('div');
+    feelslikeTemp.classList.add('unit-identifier');
+    feelslikeTemp.textContent = obj.todayOverallConditions.feelslike;
+    uvindexValue.textContent = obj.todayOverallConditions.uvindex;
+    feelslike.append(feelslikeTemp);
+    uvindex.append(uvindexValue);
+    feelslikeAndUvindex.append(feelslike, uvindex);
+
+    overallConditions.append(description, sun, precipAndPressure, feelslikeAndUvindex);
 
 }
 
@@ -77,7 +127,16 @@ function handleDate(str) {
     return formattedDate;
 }
 
-export{renderCurrentCondition, renderHourlyPanel, renderDailyColumn};
+function handleSunTime(str) {
+    if(str.startsWith('0')) {
+        return str + 'AM';
+    }else {
+        return Number(str.slice(0,2)) > 12 ? str + 'PM' : str + 'AM'
+    }
+}
+
+
+export{renderCurrentCondition, renderHourlyPanel, renderDailyColumn, renderOverallConditions};
 
 
 

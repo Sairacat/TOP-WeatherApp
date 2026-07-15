@@ -30,14 +30,13 @@ function formatData(obj) {
         temp: Math.round(obj.currentConditions.temp),
     };
     const todayOverallConditions = {
-        description: obj.days[0].description,
+        description: obj.description,
         feelslike: Math.round(obj.days[0].feelslike),
         sunrise: obj.days[0].sunrise.slice(0, 5),
         sunset: obj.days[0].sunset.slice(0, 5),
         humidity: obj.days[0].humidity,
         precip: obj.days[0].precip,
         pressure: obj.days[0].pressure,
-        visibility: obj.days[0].visibility,
         uvindex: obj.days[0].uvindex,
     };
     const hourlyConditionsIn24Hours = fomatHourlyData([...obj.days[0].hours, ...obj.days[1].hours], obj.currentConditions.datetime);

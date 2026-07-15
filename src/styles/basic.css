@@ -2,4 +2,65 @@
     width: 50vw;
     margin: 30px auto;
     border-top: 2px solid black;
+    height: 100vh;
+    overflow: scroll;
+    position: relative;
+}
+
+#unit-btn {
+    position: absolute;
+    right: 30px;
+    top: 20px;
+    appearance: none;
+    width: 50px;
+    height: 24px;
+    border: 1px solid black;
+    border-radius: 999px;
+}
+
+#unit-btn:hover {
+    cursor: pointer;
+}
+
+#unit-btn::before {
+    position: absolute;
+    content: '';
+    width: 20px;
+    height: 20px;
+    border-radius: 11px;
+    background-color: red;
+    top: 1px;
+    left: 2px;
+    transition: all 0.3s ease;
+}
+
+#unit-btn:checked::before {
+    left: 26px;
+    background-color: yellowgreen;
+}
+
+#change-city {
+    position: absolute;
+    left: 30px;
+    top: 15px;
+    transition: all 0.3s ease;
+}
+
+#change-city:hover {
+    cursor: pointer;
+    fill: lightskyblue;
+}
+
+#form-dialog {
+    padding: 10px;
+    border: none;
+    border-radius: 12px;
+    margin: 70px auto;
+}
+
+.btn-set {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px;
 }

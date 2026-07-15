@@ -1,0 +1,31 @@
+.overall-conditions > div {
+    display: flex;
+    padding: 10px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    border-bottom: 2px solid black;
+}
+
+.description {
+    flex-direction: column;
+}
+
+
+.sunrise,
+.sunset,
+.precip,
+.pressure,
+.feelslike,
+.uvindex {
+    flex: 0 0 auto;
+    width: 360px;
+    font-size: 40px;
+}
+
+.description {
+    font-size: 30px;
+    min-height: 110px;
+}
+
+.title {
+    font-size: 20px;
+}

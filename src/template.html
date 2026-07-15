@@ -13,8 +13,51 @@
             <div class="temp"></div>
         </div>
         <div class="hourly-panel"></div>
-        <div class="daily-column">
+        <div class="daily-column"></div>
+        <div class="overall-conditions">
+            <div class="description">
+                <div class="title">Forecast:</div>
+            </div>
+            <div class="sun">
+                <div class="sunrise">
+                    <div class="title">Sunrise</div>
+                </div>
+                <div class="sunset">
+                    <div class="title">Sunset</div>
+                </div>
+            </div>
+            <div class="precip-pressure">
+                <div class="precip">
+                    <div class="title">Precip</div>
+                </div>
+                <div class="pressure">
+                    <div class="title">Pressure</div>
+                </div>
+            </div>
+            <div class="feelslike-uvindex">
+                <div class="feelslike">
+                    <div class="title">Feelslike</div>
+                </div>
+                <div class="uvindex">
+                    <div class="title">UVindex</div>
+                </div>
+            </div>
         </div>
+        <input type="checkbox" id="unit-btn" class="metric">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="40px" id="change-city">
+            <title>swap-horizontal-bold</title>
+            <path d="M8,10V13H14V18H8V21L2,15.5L8,10M22,8.5L16,3V6H10V11H16V14L22,8.5Z" />
+        </svg>
+        <dialog id="form-dialog">
+            <form action="">
+                <h2><em>Change a city?!</em></h2>
+                <input type="text" name="city" id="city">
+                <div class="btn-set">
+                    <button type="submit">Confirm</button>
+                    <button>Cancel</button>
+                </div>
+            </form>
+        </dialog>
     </div>
 </body>
 </html>
