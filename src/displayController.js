@@ -5,7 +5,7 @@ function renderCurrentCondition(obj) {
     const currentCondition = document.querySelector('.current-condition > .condition');
     const currentTemp = document.querySelector('.current-condition > .temp');
 
-    location.textContent = obj.location.slice(0,1).toUpperCase() + obj.location.slice(1);
+    location.textContent = handleLocationName(obj.location);
     currentCondition.textContent = obj.currentConditions.conditions;
     currentTemp.textContent = obj.currentConditions.temp;
     currentTemp.classList.add('unit-identifier');
@@ -64,46 +64,47 @@ function renderOverallConditions(obj) {
     const overallConditions = document.querySelector('.overall-conditions');
 
     const description = document.querySelector('.description');
-    const descriptionValue = document.createElement('div');
+    const descriptionValue = document.querySelector('.des-value');
     descriptionValue.textContent = obj.todayOverallConditions.description;
-    description.append(descriptionValue);
 
     const sun = document.querySelector('.sun');
     const sunrise = document.querySelector('.sunrise');
     const sunset = document.querySelector('.sunset');
-    const sunriseTime = document.createElement('div');
-    const sunsetTime = document.createElement('div');
+    const sunriseTime = document.querySelector('.sunrise-time');
+    const sunsetTime = document.querySelector('.sunset-time');
     sunriseTime.textContent = handleSunTime(obj.todayOverallConditions.sunrise);
     sunsetTime.textContent = handleSunTime(obj.todayOverallConditions.sunset);
-    sunrise.append(sunriseTime);
-    sunset.append(sunsetTime);
     sun.append(sunrise, sunset);
 
     const precipAndPressure = document.querySelector('.precip-pressure');
     const precip = document.querySelector('.precip');
     const pressure = document.querySelector('.pressure');
-    const precipValue = document.createElement('div');
-    const pressureValue = document.createElement('div');
+    const precipValue = document.querySelector('.precip-value');
+    const pressureValue = document.querySelector('.pressure-value');
     precipValue.textContent = obj.todayOverallConditions.precip + 'mm';
     pressureValue.textContent = Math.round(obj.todayOverallConditions.pressure) + 'hPa';
-    precip.append(precipValue);
-    pressure.append(pressureValue);
     precipAndPressure.append(precip, pressure);
 
     const feelslikeAndUvindex = document.querySelector('.feelslike-uvindex');
     const feelslike = document.querySelector('.feelslike');
     const uvindex = document.querySelector('.uvindex');
-    const feelslikeTemp = document.createElement('div');
-    const uvindexValue = document.createElement('div');
+    const feelslikeTemp = document.querySelector('.feelslike-value');
+    const uvindexValue = document.querySelector('.uvindex-value');
     feelslikeTemp.classList.add('unit-identifier');
     feelslikeTemp.textContent = obj.todayOverallConditions.feelslike;
     uvindexValue.textContent = obj.todayOverallConditions.uvindex;
-    feelslike.append(feelslikeTemp);
-    uvindex.append(uvindexValue);
     feelslikeAndUvindex.append(feelslike, uvindex);
 
     overallConditions.append(description, sun, precipAndPressure, feelslikeAndUvindex);
 
+}
+
+function clearHourlyPanelAndDailyColumn() {
+    const hourlyPanel = document.querySelector('.hourly-panel');
+    const dailyColumn = document.querySelector('.daily-column');
+
+    hourlyPanel.replaceChildren();
+    dailyColumn.replaceChildren();
 }
 
 function handleDatetime(str) {
@@ -135,8 +136,21 @@ function handleSunTime(str) {
     }
 }
 
+function handleLocationName(str) {
+    const nameArray = str.split('');
+    nameArray[0] = nameArray[0].toUpperCase();
 
-export{renderCurrentCondition, renderHourlyPanel, renderDailyColumn, renderOverallConditions};
+    for(let i = 0; i < nameArray.length; i++) {
+        if(nameArray[i] === ' ' && nameArray[i + 1] !== undefined) {
+            nameArray[i + 1] = nameArray[i + 1].toUpperCase();
+        }
+    }
+
+    return nameArray.join('')
+}
+
+
+export{renderCurrentCondition, renderHourlyPanel, renderDailyColumn, renderOverallConditions, clearHourlyPanelAndDailyColumn};
 
 
 

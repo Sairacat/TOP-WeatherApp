@@ -17,29 +17,36 @@
         <div class="overall-conditions">
             <div class="description">
                 <div class="title">Forecast:</div>
+                <div class="des-value"></div>
             </div>
             <div class="sun">
                 <div class="sunrise">
                     <div class="title">Sunrise</div>
+                    <div class="sunrise-time"></div>
                 </div>
                 <div class="sunset">
                     <div class="title">Sunset</div>
+                    <div class="sunset-time"></div>
                 </div>
             </div>
             <div class="precip-pressure">
                 <div class="precip">
                     <div class="title">Precip</div>
+                    <div class="precip-value"></div>
                 </div>
                 <div class="pressure">
                     <div class="title">Pressure</div>
+                    <div class="pressure-value"></div>
                 </div>
             </div>
             <div class="feelslike-uvindex">
                 <div class="feelslike">
                     <div class="title">Feelslike</div>
+                    <div class="feelslike-value"></div>
                 </div>
                 <div class="uvindex">
                     <div class="title">UVindex</div>
+                    <div class="uvindex-value"></div>
                 </div>
             </div>
         </div>
@@ -49,12 +56,13 @@
             <path d="M8,10V13H14V18H8V21L2,15.5L8,10M22,8.5L16,3V6H10V11H16V14L22,8.5Z" />
         </svg>
         <dialog id="form-dialog">
-            <form action="">
+            <form action="" id="city-form">
                 <h2><em>Change a city?!</em></h2>
                 <input type="text" name="city" id="city">
+                <div class="note">*Please note that the server might not have weather information for some cities.</div>
                 <div class="btn-set">
-                    <button type="submit">Confirm</button>
-                    <button>Cancel</button>
+                    <button type="submit">OK?</button>
+                    <button type="button" class="cancel">NO!</button>
                 </div>
             </form>
         </dialog>

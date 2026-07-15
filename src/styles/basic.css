@@ -52,15 +52,65 @@
 }
 
 #form-dialog {
-    padding: 10px;
+    padding: 20px;
     border: none;
     border-radius: 12px;
     margin: 70px auto;
+    animation: fadeIn 0.3s ease;
+    width: 350px;
+    height: 300px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+#form-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+form > h2 {
+    font-size: 30px;
+    margin-bottom: 40px;
+    margin-left: 10px;
+}
+
+form > input {
+    margin-left: 10px;
+    width: 300px;
+    margin-bottom: 20px;
+    height: 40px;
+    border-radius: 999px;
+    border: 2px solid gray;
+    padding-left: 10px;
+    font-size: 20px;
+}
+
+.note {
+    margin-left: 20px;
+    margin-bottom: 20px;
+
 }
 
 .btn-set {
     display: flex;
     align-items: center;
-    justify-content: space-around;
+    justify-content: space-between;
     padding: 10px;
+}
+
+button {
+    padding: 0.5rem 1.5rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    border: none;
+    border-radius: 999px;
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover {
+    cursor: pointer;
+    background-color: yellowgreen;
+}
+
+button:not([type="submit"]):hover {
+    cursor: pointer;
+    background-color: red;
 }

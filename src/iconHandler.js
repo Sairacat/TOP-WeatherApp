@@ -24,6 +24,10 @@ function getIconMap(arr) {
     return iconMap;
 }
 
+function clearIconsArray() {
+    iconsWillBeUsed.length = 0;
+}
 
 
-export {iconFilter, loadIconsPath, getIconMap, iconsWillBeUsed};
+
+export {iconFilter, loadIconsPath, getIconMap, clearIconsArray, iconsWillBeUsed};
