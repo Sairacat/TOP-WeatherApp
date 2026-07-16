@@ -58,13 +58,20 @@
         <dialog id="form-dialog">
             <form action="" id="city-form">
                 <h2><em>Change a city?!</em></h2>
-                <input type="text" name="city" id="city">
+                <input type="text" name="city" id="city" required>
                 <div class="note">*Please note that the server might not have weather information for some cities.</div>
                 <div class="btn-set">
                     <button type="submit">OK?</button>
                     <button type="button" class="cancel">NO!</button>
                 </div>
             </form>
+        </dialog>
+        <dialog id="loading-dialog">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="100px" id="loading-icon">
+                <title>loading</title>
+                <path d="M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z" />
+            </svg>
+            <div>Loading...</div>
         </dialog>
     </div>
 </body>

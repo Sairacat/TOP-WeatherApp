@@ -114,3 +114,25 @@ button:not([type="submit"]):hover {
     cursor: pointer;
     background-color: red;
 }
+
+#loading-dialog[open] {
+    border: none;
+    background-color: transparent;
+    outline: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    color: white;
+
+}
+
+#loading-dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(10px);
+}
+
+#loading-icon {
+    animation: spin 1s linear infinite;
+    fill: white;
+}

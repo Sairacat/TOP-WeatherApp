@@ -149,8 +149,24 @@ function handleLocationName(str) {
     return nameArray.join('')
 }
 
+function showLoadingDialog() {
+    const loadingDialog = document.getElementById('loading-dialog');
+    loadingDialog.showModal();
+}
 
-export{renderCurrentCondition, renderHourlyPanel, renderDailyColumn, renderOverallConditions, clearHourlyPanelAndDailyColumn};
+function closeLoadingDialog() {
+    const loadingDialog = document.getElementById('loading-dialog');
+    loadingDialog.close();
+}
+
+export{renderCurrentCondition, 
+       renderHourlyPanel,
+       renderDailyColumn,
+       renderOverallConditions,
+       clearHourlyPanelAndDailyColumn,
+       showLoadingDialog,
+       closeLoadingDialog
+      };
 
 
 

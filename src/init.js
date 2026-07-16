@@ -1,6 +1,6 @@
 import { getWeatherData } from "./dataHandler.js";
 import { loadIconsPath, getIconMap, clearIconsArray, iconsWillBeUsed} from "./iconHandler.js";
-import { renderCurrentCondition, renderHourlyPanel, renderDailyColumn, renderOverallConditions, clearHourlyPanelAndDailyColumn } from "./displayController.js";
+import { renderCurrentCondition, renderHourlyPanel, renderDailyColumn, renderOverallConditions, clearHourlyPanelAndDailyColumn, showLoadingDialog, closeLoadingDialog } from "./displayController.js";
 
 function intializeUnitBtnEvent() {
     const unitBtn = document.getElementById('unit-btn');
@@ -37,10 +37,12 @@ function initializeChangeCityEvent() {
         loadPage(userInput.value);
         formDialog.close();
         cityForm.reset();
+        showLoadingDialog()
     })
 
 
 }
+
 
 async function loadPage(str) {
     clearIconsArray();
@@ -53,10 +55,12 @@ async function loadPage(str) {
     renderHourlyPanel(formattedData.hourlyConditionsIn24Hours, iconMap);
     renderDailyColumn(formattedData.overallConditionsInAWeek, iconMap);
     renderOverallConditions(formattedData);
+    closeLoadingDialog();
 }
 
 async function initlizeFirstTimeLoad() {
-    const formattedData = await getWeatherData('tokyo');
+    showLoadingDialog();
+    const formattedData = await getWeatherData('hongkong');
     const moduleArray = await Promise.all(loadIconsPath(iconsWillBeUsed));
     const iconMap = getIconMap(moduleArray);
     renderCurrentCondition(formattedData);
@@ -65,6 +69,7 @@ async function initlizeFirstTimeLoad() {
     renderOverallConditions(formattedData);
     intializeUnitBtnEvent();
     initializeChangeCityEvent();
+    closeLoadingDialog();
 }
 
 function convertToFahrenheit(elem) {
