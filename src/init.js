@@ -1,6 +1,13 @@
 import { getWeatherData } from "./dataHandler.js";
 import { loadIconsPath, getIconMap, clearIconsArray, iconsWillBeUsed} from "./iconHandler.js";
-import { renderCurrentCondition, renderHourlyPanel, renderDailyColumn, renderOverallConditions, clearHourlyPanelAndDailyColumn, showLoadingDialog, closeLoadingDialog } from "./displayController.js";
+import { renderCurrentCondition,
+         renderHourlyPanel, 
+         renderDailyColumn, 
+         renderOverallConditions, 
+         clearHourlyPanelAndDailyColumn, 
+         showLoadingDialog, 
+         closeLoadingDialog,
+         showErrorDialog } from "./displayController.js";
 
 function intializeUnitBtnEvent() {
     const unitBtn = document.getElementById('unit-btn');
@@ -20,6 +27,7 @@ function initializeChangeCityEvent() {
     const formDialog = document.getElementById('form-dialog');
     const cityForm = document.getElementById('city-form');
     const userInput = document.getElementById('city');
+    const formWrapper = document.getElementById('form-wrapper');
     const cancelBtn = document.querySelector('.cancel');
 
     changeCityBtn.addEventListener('click', () => {
@@ -30,32 +38,56 @@ function initializeChangeCityEvent() {
     cancelBtn.addEventListener('click', () => {
         formDialog.close();
         cityForm.reset();
+        formWrapper.classList.remove('dialog-shake');
     })
 
     cityForm.addEventListener('submit', (e) => {
         e.preventDefault();
+        if(userInput.validity.valueMissing || userInput.value.trim() === '' || userInput.validity.patternMismatch) {
+            e.preventDefault();
+            userInput.style.borderColor = 'red';
+            formWrapper.classList.remove('dialog-shake');
+            setTimeout(() => {
+                formWrapper.classList.add('dialog-shake');
+            }, 0);
+            return;
+        }
+
         loadPage(userInput.value);
         formDialog.close();
         cityForm.reset();
         showLoadingDialog()
+        formWrapper.classList.remove('dialog-shake');
     })
+}
 
-
+function initializeErrorDialogEvent() {
+    const refreshBtn = document.querySelector('.refresh');
+    const errorDialog = document.getElementById('error-dialog');
+    refreshBtn.addEventListener('click', () => {
+        errorDialog.close();
+        location.reload();
+    })
 }
 
 
-async function loadPage(str) {
-    clearIconsArray();
-    clearHourlyPanelAndDailyColumn();
 
-    const formattedData = await getWeatherData(str);
-    const moduleArray = await Promise.all(loadIconsPath(iconsWillBeUsed));
-    const iconMap = getIconMap(moduleArray);
-    renderCurrentCondition(formattedData);
-    renderHourlyPanel(formattedData.hourlyConditionsIn24Hours, iconMap);
-    renderDailyColumn(formattedData.overallConditionsInAWeek, iconMap);
-    renderOverallConditions(formattedData);
-    closeLoadingDialog();
+async function loadPage(str) {
+    try {
+        clearIconsArray();
+        clearHourlyPanelAndDailyColumn();
+
+        const formattedData = await getWeatherData(str);
+        const moduleArray = await Promise.all(loadIconsPath(iconsWillBeUsed));
+        const iconMap = getIconMap(moduleArray);
+        renderCurrentCondition(formattedData);
+        renderHourlyPanel(formattedData.hourlyConditionsIn24Hours, iconMap);
+        renderDailyColumn(formattedData.overallConditionsInAWeek, iconMap);
+        renderOverallConditions(formattedData);
+        closeLoadingDialog();
+    }catch {
+        showErrorDialog();
+    }
 }
 
 async function initlizeFirstTimeLoad() {
@@ -69,6 +101,7 @@ async function initlizeFirstTimeLoad() {
     renderOverallConditions(formattedData);
     intializeUnitBtnEvent();
     initializeChangeCityEvent();
+    initializeErrorDialogEvent();
     closeLoadingDialog();
 }
 

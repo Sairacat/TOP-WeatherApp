@@ -56,15 +56,17 @@
             <path d="M8,10V13H14V18H8V21L2,15.5L8,10M22,8.5L16,3V6H10V11H16V14L22,8.5Z" />
         </svg>
         <dialog id="form-dialog">
-            <form action="" id="city-form">
+            <div id="form-wrapper">
+            <form action="" id="city-form" novalidate>
                 <h2><em>Change a city?!</em></h2>
-                <input type="text" name="city" id="city" required>
+                <input type="text" name="city" id="city" placeholder="Please enter a city's name"  pattern="[a-zA-Z ]" required>
                 <div class="note">*Please note that the server might not have weather information for some cities.</div>
                 <div class="btn-set">
-                    <button type="submit">OK?</button>
+                    <button type="submit" class="confirm">OK?</button>
                     <button type="button" class="cancel">NO!</button>
                 </div>
             </form>
+            </div>
         </dialog>
         <dialog id="loading-dialog">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="100px" id="loading-icon">
@@ -72,6 +74,11 @@
                 <path d="M12,4V2A10,10 0 0,0 2,12H4A8,8 0 0,1 12,4Z" />
             </svg>
             <div>Loading...</div>
+        </dialog>
+        <dialog id="error-dialog">
+            <h2><em>Oops!</em></h2>
+            <div>There might be some errors! But don't worry, please click the button below to refresh the page!</div>
+            <button class="refresh">Click me!</button>
         </dialog>
     </div>
 </body>

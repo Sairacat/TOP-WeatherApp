@@ -51,15 +51,22 @@
     fill: lightskyblue;
 }
 
+#form-wrapper {
+    padding: 20px;
+    border-radius: 12px;
+    background-color: white;
+    width: 350px;
+    height: 300px;
+}
+
 #form-dialog {
     padding: 20px;
     border: none;
     border-radius: 12px;
     margin: 70px auto;
     animation: fadeIn 0.3s ease;
-    width: 350px;
-    height: 300px;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: transparent;
 }
 
 #form-dialog::backdrop {
@@ -83,6 +90,7 @@ form > input {
     padding-left: 10px;
     font-size: 20px;
 }
+
 
 .note {
     margin-left: 20px;
@@ -110,7 +118,7 @@ button[type="submit"]:hover {
     background-color: yellowgreen;
 }
 
-button:not([type="submit"]):hover {
+.cancel:hover {
     cursor: pointer;
     background-color: red;
 }
@@ -135,4 +143,38 @@ button:not([type="submit"]):hover {
 #loading-icon {
     animation: spin 1s linear infinite;
     fill: white;
+}
+
+#error-dialog {
+    width: 400px;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    background-color: red;
+    padding: 20px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    animation: fadeIn 0.3s ease-in;
+}
+
+#error-dialog > h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+#error-dialog > div {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.refresh {
+    transition: all 0.3s ease;
+}
+
+.refresh:hover {
+    cursor: pointer;
+    background-color: gray;
+}
+
+#error-dialog::backdrop {
+    background-color: rgba(15, 13, 13, 0.5);
 }

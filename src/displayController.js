@@ -159,13 +159,19 @@ function closeLoadingDialog() {
     loadingDialog.close();
 }
 
+function showErrorDialog() {
+    const errorDialog = document.getElementById('error-dialog');
+    errorDialog.showModal();
+}
+
 export{renderCurrentCondition, 
        renderHourlyPanel,
        renderDailyColumn,
        renderOverallConditions,
        clearHourlyPanelAndDailyColumn,
        showLoadingDialog,
-       closeLoadingDialog
+       closeLoadingDialog,
+       showErrorDialog,
       };
 
 
