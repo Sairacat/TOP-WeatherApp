@@ -164,6 +164,8 @@ function showErrorDialog() {
     errorDialog.showModal();
 }
 
+
+
 export{renderCurrentCondition, 
        renderHourlyPanel,
        renderDailyColumn,

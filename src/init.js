@@ -9,6 +9,12 @@ import { renderCurrentCondition,
          closeLoadingDialog,
          showErrorDialog } from "./displayController.js";
 
+function initializeAllEvent() {
+    initializeChangeCityEvent();
+    initializeErrorDialogEvent();
+    intializeUnitBtnEvent();
+}
+
 function intializeUnitBtnEvent() {
     const unitBtn = document.getElementById('unit-btn');
     unitBtn.addEventListener('click', () => {
@@ -90,18 +96,18 @@ async function loadPage(str) {
     }
 }
 
-async function initlizeFirstTimeLoad() {
-    showLoadingDialog();
-    const formattedData = await getWeatherData('hongkong');
+async function initlizeFirstTimeLoad(obj) {
+    const location = `${obj.lat},${obj.lon}`;
+    const address = obj.address.city;
+    const formattedData = await getWeatherData(location);
+    formattedData.location = address;
     const moduleArray = await Promise.all(loadIconsPath(iconsWillBeUsed));
     const iconMap = getIconMap(moduleArray);
     renderCurrentCondition(formattedData);
     renderHourlyPanel(formattedData.hourlyConditionsIn24Hours, iconMap);
     renderDailyColumn(formattedData.overallConditionsInAWeek, iconMap);
     renderOverallConditions(formattedData);
-    intializeUnitBtnEvent();
-    initializeChangeCityEvent();
-    initializeErrorDialogEvent();
+    initializeAllEvent();
     closeLoadingDialog();
 }
 
@@ -115,4 +121,4 @@ function convertToCelsius(elem) {
     elem.textContent = temp;
 }
 
-export {initlizeFirstTimeLoad};
+export {initlizeFirstTimeLoad, loadPage, initializeAllEvent};

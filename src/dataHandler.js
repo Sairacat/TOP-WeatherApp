@@ -75,6 +75,20 @@ function getConditionsInAWeek(arr) {
     return conditionsInAWeek;
 }
 
+function handleGeolocation(obj) {
+    const latitude = obj.coords.latitude;
+    const longitude = obj.coords.longitude;
+    return {latitude, longitude};
+}
+
+async function reverseTrackGeolocation(obj) {
+    const location = handleGeolocation(obj);
+    const response = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${location.latitude}&lon=${location.longitude}&format=json&accept-language=en-US`);
+    const result = await response.json();
+    console.log(result);
+    return result;
+}
 
 
-export {getWeatherData};
+
+export {getWeatherData, handleGeolocation, reverseTrackGeolocation};
